@@ -72,3 +72,34 @@ switch (grade)
 }
 
 Console.WriteLine($"Grade: {grade} {remarks}");
+
+//OOP
+
+public class Car
+{
+    private string brand;
+    private double speed;
+
+    public Car(string brand, double speed)
+    { 
+
+        this.brand =brand != null ? brand : "Unknown";
+        this.speed = speed >= 0 || speed > 200? speed : 0;
+    }
+    public string Drive()
+    {
+        return($"The {brand} is driving at {speed} km/h.");
+    }
+   
+    public static void Main(string[] args)
+    {
+        Car myCar1 = new Car("Toyota", 120);
+       
+       Console.WriteLine(myCar1.Drive());
+
+        Car myCar2 = new Car("Honda", 100);
+       
+       Console.WriteLine(myCar2.Drive());
+    }
+    
+}
